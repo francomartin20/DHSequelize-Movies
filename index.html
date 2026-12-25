@@ -2469,7 +2469,7 @@ Every Breath You Take|The Police
 Never Gonna Give You Up|Rick Astley`]];
 const S=[],groups=G.map(([n,k,t])=>({n,k,ids:t.split('\n').map(l=>{const[a,b]=l.split('|');return S.push({t:a,a:b})-1})}));
 const $=i=>document.getElementById(i);
-const KEY='bingo-sala-1',BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const KEY='bingo-sala-1',BROKERS=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://public.cloud.shiftr.io:443/','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const newNum=()=>1000+Math.floor(Math.random()*9000),rid=()=>Math.random().toString(36).slice(2,10);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const blank=()=>({id:rid(),room:'',host:false,name:'',num:newNum(),marks:[],round:'',claim:null,reply:'',played:[],skip:[],wins:[],ans:{},players:{},h:null,view:'h',hidden:false});
@@ -2507,7 +2507,7 @@ const drawHost=()=>{const p=st.played,s=S[p[p.length-1]];
 const hostState=()=>({r:st.round,n:st.played.length,prev:st.played.length>1?S[st.played[st.played.length-2]].t:'',wins:st.wins,ans:st.ans});
 const marked=()=>cardOf(st.num).filter(i=>st.marks.includes(i)).length;
 const me=()=>({id:st.id,name:st.name,num:st.num,k:marked(),c:st.claim,r:st.round});
-// Conexión: dos servidores a la vez; los mensajes llevan el estado completo, así que repetirlos no molesta.
+// Conexión: varios servidores públicos a la vez; los mensajes llevan el estado completo, así que repetirlos no molesta.
 let cl=[];const T=x=>`bingomusical-fr26/${st.room}/${x}`;
 const send=(x,o,retain)=>{const m=JSON.stringify(o);cl.forEach(c=>c.connected&&c.publish(T(x),m,{retain:!!retain}))};
 const pushMe=()=>{if(!st.room||!st.name)return;const m=me();got(m);send('p/'+st.id,m)};
@@ -2515,7 +2515,7 @@ const pushHost=()=>{if(st.host&&st.room)send('h',hostState(),true)};
 const net=()=>{$('net').hidden=!st.room||cl.some(c=>c.connected)};
 const connect=()=>{cl.forEach(c=>c.end(true));cl=[];if(!st.room)return net();
   const room=st.room;
-  cl=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'bm'+rid()+rid(),reconnectPeriod:2000,connectTimeout:8000,keepalive:30});
+  cl=BROKERS.map(u=>{const c=mqtt.connect(u,{clientId:'bm'+rid()+rid(),reconnectPeriod:2000,connectTimeout:8000,keepalive:30,...(u.includes('shiftr')?{username:'public',password:'public'}:{})});
     c.on('connect',()=>{c.subscribe([T('h'),T('p/+')]);net();pushMe();pushHost()});c.on('close',net);c.on('error',()=>{});
     c.on('message',(t,b)=>{if(room!=st.room)return;let o;try{o=JSON.parse(b.toString())}catch(e){return}if(!o||typeof o!='object')return;
       if(t==T('h')){if(!st.host)gotHost(o)}else if(o.id!=st.id)got(o)});return c});net()};
