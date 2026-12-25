@@ -101,8 +101,8 @@ section>p{margin:6px 0 12px}
 <section><h2>Controlar un cartón</h2><p>Los que cantan con el botón se controlan solos. Si alguien grita, buscá su número acá.</p>
 <form class="row" id="checkF"><input id="chkNum" aria-label="Número de cartón" inputmode="numeric" maxlength="4" size="8" placeholder="N° de cartón"><button class="main">Controlar</button></form><div id="check" role="status"></div></section>
 
-<section><h2>Los 50 temas</h2><p>¿Usás tu propia playlist en aleatorio? Tocá acá cada tema que va sonando y queda contado.</p>
-<div class="row"><button id="copy">Copiar lista</button><button id="reset">Nueva ronda, cartones nuevos</button></div><textarea id="copyBox" readonly hidden aria-label="Lista de temas" style="width:100%;height:160px;margin-top:10px;font-size:16px"></textarea><div id="songs"></div></section>
+<section><details><summary style="font:400 24px/1.05 'Bowlby One',Impact,sans-serif;cursor:pointer;min-height:44px">Ver los 50 temas</summary><p>¿Usás tu propia playlist en aleatorio? Tocá acá cada tema que va sonando y queda contado.</p>
+<div class="row"><button id="copy">Copiar lista</button><button id="reset">Nueva ronda, cartones nuevos</button></div><textarea id="copyBox" readonly hidden aria-label="Lista de temas" style="width:100%;height:160px;margin-top:10px;font-size:16px"></textarea><div id="songs"></div></details></section>
 </main>
 <main id="ppl" hidden><section style="margin-top:0"><h2 id="pplT">Participantes</h2><ul id="people" style="margin:12px 0"></ul><button id="leave">Salir de la sala</button></section></main>
 
