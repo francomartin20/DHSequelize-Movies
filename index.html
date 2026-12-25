@@ -2417,62 +2417,13 @@ var qrcode = function() {
 </script>
 <script>
 {
-const G=[["Pop y rock latino",4,`La incondicional|Luis Miguel
-Ahora te puedes marchar|Luis Miguel
-Cuando calienta el sol|Luis Miguel
-No podrás|Cristian Castro
-Azul|Cristian Castro
-Persiana americana|Soda Stereo
-Querida|Juan Gabriel
-Yo no te pido la luna|Daniela Romo
-Devuélveme a mi chica|Hombres G
-Cruz de navajas|Mecano
-Mil horas|Los Abuelos de la Nada
-Toda la vida|Franco
-¿Y cómo es él?|José Luis Perales
-Súbete a mi moto|Menudo
-Amante bandido|Miguel Bosé
-Demoliendo hoteles|Charly García
-Dueño de nada|José Luis Rodríguez`],
-["Cumbia, cuarteto y tropical",3,`¿Qué tendrá el petiso?|Ricky Maravilla
-Violeta|Alcides
-La pollera amarilla|Gladys La Bomba Tucumana
-El hijo de Cuca|Pocho La Pantera
-Quién se ha tomado todo el vino|La Mona Jiménez
-Beso a beso|La Mona Jiménez
-El africano|Wilfrido Vargas
-El baile del perrito|Wilfrido Vargas
-Lambada|Kaoma
-La güera Salomé|Lía Crucet
-Cómo te voy a olvidar|Los Ángeles Azules`],
-["Folclore",2,`Todo cambia|Mercedes Sosa
-Sólo le pido a Dios|León Gieco
-Zamba de mi esperanza|Jorge Cafrune
-Si se calla el cantor|Horacio Guarany
-María va|Antonio Tarragó Ros
-Pedro canoero|Teresa Parodi
-Luna cautiva|Los Chalchaleros
-Kilómetro 11|Tránsito Cocomarola
-A Don Ata|Soledad`],
-["Internacionales",3,`Billie Jean|Michael Jackson
-Girls Just Want to Have Fun|Cyndi Lauper
-Like a Virgin|Madonna
-Take On Me|a-ha
-The Final Countdown|Europe
-Livin' on a Prayer|Bon Jovi
-I Want to Break Free|Queen
-Flashdance (What a Feeling)|Irene Cara
-Eye of the Tiger|Survivor
-Sweet Dreams|Eurythmics
-Wake Me Up Before You Go-Go|Wham!
-Every Breath You Take|The Police
-Never Gonna Give You Up|Rick Astley`]];
+const G=[["Clásicos en español", 3, "La incondicional|Luis Miguel\nAhora te puedes marchar|Luis Miguel\nAzul|Cristian Castro\nPersiana americana|Soda Stereo\nDe música ligera|Soda Stereo\nLamento boliviano|Enanitos Verdes\nMatador|Los Fabulosos Cadillacs\nMil horas|Los Abuelos de la Nada\nDevuélveme a mi chica|Hombres G\nAmante bandido|Miguel Bosé\nColor esperanza|Diego Torres\nMacarena|Los del Río"], ["Más actuales", 2, "Despacito|Luis Fonsi\nVivir mi vida|Marc Anthony\nWaka Waka|Shakira\nLa bicicleta|Carlos Vives y Shakira\nMayonesa|Chocolate\nSesión 53|Shakira y Bizarrap\nQuédate (Sesión 52)|Quevedo y Bizarrap\nLa_Original.mp3|Emilia y Tini\nMiénteme|Tini y María Becerra\nDtMF|Bad Bunny\nLa morocha|Luck Ra y BM\nMuchachos|La Mosca"], ["Cumbia y cuarteto", 4, "Violeta|Alcides\nLa pollera amarilla|Gladys La Bomba Tucumana\n¿Qué tendrá el petiso?|Ricky Maravilla\nQuién se ha tomado todo el vino|La Mona Jiménez\nCómo te voy a olvidar|Los Ángeles Azules\nNo me arrepiento de este amor|Gilda\nFuiste|Gilda\nBombón asesino|Los Palmeras\nUna cerveza|Ráfaga\nSoy cordobés|Rodrigo\nNo te creas tan importante|Damas Gratis\nYo tomo licor|Amar Azul\nJurabas tú|Los del Fuego\nY ahora te vas|La Nueva Luna\nIluminará|La Nueva Luna\nLa ventanita|Grupo Sombras\nNunca me faltes|Antonio Ríos\nUn finde|Ke Personajes, Big One y FMK"], ["Folclore", 1, "Zamba de mi esperanza|Jorge Cafrune\nA Don Ata|Soledad\nEntre la tierra y el cielo|Los Nocheros"], ["Internacionales", 2, "Billie Jean|Michael Jackson\nThe Final Countdown|Europe\nI Want to Break Free|Queen\nEye of the Tiger|Survivor\nShape of You|Ed Sheeran"]];
 const S=[],groups=G.map(([n,k,t])=>({n,k,ids:t.split('\n').map(l=>{const[a,b]=l.split('|');return S.push({t:a,a:b})-1})}));
 const $=i=>document.getElementById(i);
-const KEY='bingo-sala-1',BROKERS=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://public.cloud.shiftr.io:443/','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const KEY='bingo-sala-2',BROKERS=['wss://mqtt.eclipseprojects.io:443/mqtt','wss://public.cloud.shiftr.io:443/','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const newNum=()=>1000+Math.floor(Math.random()*9000),rid=()=>Math.random().toString(36).slice(2,10);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const blank=()=>({id:rid(),room:'',host:false,name:'',num:newNum(),marks:[],round:'',claim:null,reply:'',played:[],skip:[],wins:[],ans:{},players:{},h:null,view:'h',hidden:false});
+const blank=()=>({id:rid(),room:'',host:false,name:'',num:newNum(),marks:[],mq:{},qn:0,qs:{},sk:[],round:'',claim:null,reply:'',played:[],skip:[],wins:[],ans:{},players:{},h:null,view:'h',hidden:false});
 let st=blank();
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
@@ -2485,7 +2436,7 @@ const linesOf=(c,has)=>[0,1,2,3].filter(r=>[0,1,2].every(k=>has(c[r*3+k])));
 const cells=(c,has,tag)=>{const L=linesOf(c,has);return c.map((id,i)=>`<${tag} class="cell btn${has(id)?' on':''}${L.includes(i/3|0)?' line':''}" ${tag=='button'?`data-id="${id}" aria-pressed="${has(id)}"`:''}>${S[id].t}<small>${S[id].a}</small></${tag}>`).join('')};
 const valid=v=>/^[1-9]\d{3}$/.test(v.trim())?+v:0;
 
-const drawPlayer=()=>{$('card').hidden=$('msg').hidden=!st.name;$('num').parentNode.hidden=!st.name;$('meF').hidden=!!st.name;$('cLinea').parentNode.hidden=!st.name;const H=st.host?hostState():st.h;$('stat').textContent=!st.name?'Poné tu nombre para jugar con un cartón.':!H?'Esperando al conductor…':H.n?`Suena el tema ${H.n}. Si lo conocés y lo tenés, tocalo.${H.prev?' El anterior fue «'+H.prev+'».':''}`:'Ya estás adentro. Esperá el primer tema.';
+const drawPlayer=()=>{$('card').hidden=$('msg').hidden=!st.name;$('num').parentNode.hidden=!st.name;$('meF').hidden=!!st.name;$('cLinea').parentNode.hidden=!st.name;const H=st.host?hostState():st.h;$('stat').textContent=!st.name?'Poné tu nombre para jugar con un cartón.':!H?'Esperando al conductor…':H.n?`Suena el tema ${H.n}. ${st.marks.some(i=>st.mq[i]==H.q)?'Ya marcaste tu casillero. Podés cambiarlo hasta el próximo tema.':'Si lo tenés, marcalo: uno solo por tema.'}${H.prev?' El anterior fue «'+H.prev+'».':''}`:'Ya estás adentro. Esperá el primer tema.';
   const c=cardOf(st.num),has=i=>st.marks.includes(i),n=c.filter(has).length,L=linesOf(c,has).length;
   $('num').textContent=st.num;$('who').textContent=st.name;$('card').innerHTML=cells(c,has,'button');
   const m=$('msg');m.className='msg'+(L?' win':'');
@@ -2493,7 +2444,7 @@ const drawPlayer=()=>{$('card').hidden=$('msg').hidden=!st.name;$('num').parentN
   if(st.claim){m.className='msg';m.textContent='Controlando tu cartón…'}else if(st.reply){m.className='msg';m.textContent=st.reply}
   $('cLinea').disabled=!L||!!st.claim;$('cBingo').disabled=n<12||!!st.claim;for(const i of['cLinea','cBingo'])$(i).style.opacity=$(i).disabled?.4:1};
 // Tema exacto en Spotify, en el orden de la lista; '-' abre la búsqueda.
-const SP=`6F9yAYUaNbUhdlQyt5uZ3b 1uKjQoh8JZj9ryuYRhpd7E 3hVaK0zn3sVWWY8TvN1Te5 1iMflR91IDEF0WtrmbVUwF 6pHCJmx9FXnMwEqB0LWUEH 4iPA2yB8bK7T770EkkOi7s 5ySxlyvySBhIEvoO2xx7uT - 1Wrzhfa5bNlqvsnCztz190 5laT2a6iEq4IxgEDV9dSCr - 7M8sGCxjrx4tKV1m0g9JDA 7aSxNjoVoAwNL7HDAKwGtC 3oPas3FjTAckCKbe4Dd85o 1hj6nYHeGclSY0VNTHMi27 15dNGPxvzuCvTBzFGmveZi 1yYrWdoONx6UyXLH0A3QMW 6ZohZDCFGs7EHM3CymVIUF 2THmcJIDCd4jtjAu16u9PO 6hPTkj1dCEXkPinoVmcEAY 6BNiQX0xz7bk0rOIVBlFag 7cIuLJf6nziM45HNA5muIG 0vV3UvotpuHNC3mmKbUpSS 50OiTaO9Dra9hBKuKRTFmT 2XESoQVXG9ssxyjxXSrmxo 6xepovPqjvrkEw9Y5AMmTm 51kzAz2guzWXeQFtzE3BUa 6OryDJSbObHMfaRF0nkErq - 23ibUqoOsNdiOymw2fqGeH 0cdgbfB0JIqmUflHmVDKcc 1cWWl2At0me7l96ofUoom5 6Tp0wcI761Yuz68zxICmqB 2KVgvEa5KCDgHwsPvdElSw 6RLy54zWiCxdbobwzSwBNq 5zQta4iRX7WC2mSSxgwCdg 3NKCYnaiQjR7abtjMjmef1 7J1uxwnxfQLu4APicE5Rnj 4y1LsJpmMti1PfRQV9AWWe 1ZPlNanZsJSPK5h9YZZFbZ 2WfaOiMkCvy7F5fcp2zZ8L 3MrRksHupTVEQ7YbA0FsZK 3KEhXsAgKowltzHtlKIl83 5lmMeytpSOBTzFYRS32fwA 3cbV252akVZInSvJk7jAYX 2KH16WveTQWT6KOG9Rg6e2 6zIfdCmmhPCX0cMquBsC37 0ikz6tENMONtK6qGkOrU3c - 4PTG3Z6ehGkBFwjybzWkR8`.split(' ');
+const SP=`6F9yAYUaNbUhdlQyt5uZ3b 1uKjQoh8JZj9ryuYRhpd7E 6pHCJmx9FXnMwEqB0LWUEH 4iPA2yB8bK7T770EkkOi7s 4it4NYn9wNqGV54joA6oN0 - 3EsjrObXPhXA79Cr4QixY8 - 1Wrzhfa5bNlqvsnCztz190 1hj6nYHeGclSY0VNTHMi27 3T07pNAEVr9adeIG9i1ex4 6mhw2fEPH4fMF0wolNm96e - 3QHMxEOAGD51PDlbFPHLyJ 0W8nDs4H2cqxxAgszNMYO3 0sXvAOmXgjR2QUqLK1MltU 5Qjx4obghhfhsh6DiUwpNM 4nrPB8O7Y7wsOCJdgXkthe 2tTmW7RDtMQtBk7m2rYeSw 6Es8Sk3xe1HiJ2MXCfHHwR 0cOa970mzTWAxKtltpkpLc 3sK8wGT43QFpWrvNQsrQya 7aPsseax6rNFyipHn9A5CR 79d6fVzRM6DRYxR302AJFY 2THmcJIDCd4jtjAu16u9PO 6hPTkj1dCEXkPinoVmcEAY 6ZohZDCFGs7EHM3CymVIUF 7cIuLJf6nziM45HNA5muIG 6OryDJSbObHMfaRF0nkErq 51AzUb1mSE4WfbSBAi2OYo 2LEeqDxBACCCyZMqwnyEVa 68drjp77R32xEkzP1vxlF6 3LNZSTiwQYL7BnTfHvIOII 5wG4J1UECH0c42YhMhSkcS 3trowLiYwwOoiwapLISNyk 32KF7V0vpeKalBGxt2quBe 5ISajXj2M1yvkrC0KsgbR5 33D63T3UWawJDiuGtdqs0a 76BnEV7y0FIyDodcCt9sxC 2dfnK7rHRibkQR93iZn7Z2 5XzVdBQbbexpDXQbwzxADj 3tiJUOfAEqIrLFRQgGgdoY 0cdgbfB0JIqmUflHmVDKcc 3NKCYnaiQjR7abtjMjmef1 2zYZTTgHI1f2BmlZQXy1ff 7J1uxwnxfQLu4APicE5Rnj 3MrRksHupTVEQ7YbA0FsZK 5lmMeytpSOBTzFYRS32fwA 2KH16WveTQWT6KOG9Rg6e2 7qiZfU4dY1lWllzX7mPBI3`.split(' ');
 const url=s=>encodeURIComponent(s.t.replace(/[¿?]/g,'')+' '+s.a);
 const drawHost=()=>{const p=st.played,s=S[p[p.length-1]];
   $('count').textContent=p.length?`Tema ${p.length} de ${S.length}`:'50 temas listos';
@@ -2504,11 +2455,14 @@ const drawHost=()=>{const p=st.played,s=S[p[p.length-1]];
   $('draw').textContent=p.length==S.length?'Ya salieron todos':p.length?'Sacar otro tema':'Sacar tema';$('draw').disabled=p.length==S.length;
   $('skip').hidden=$('undo').hidden=$('hide').hidden=$('cpy').hidden=$('tip').hidden=!s;$('cpy').textContent='Copiar tema para buscarlo';$('hide').textContent=st.hidden?'Mostrar nombre':'Ocultar nombre';
   $('songs').innerHTML=groups.map(g=>`<h3>${g.n}</h3>`+g.ids.map(i=>{const k=p.indexOf(i)+1;return`<button data-id="${i}" class="${k?'on':''}" aria-pressed="${!!k}"><span>${S[i].t}<small>${S[i].a}</small></span><b>${k||''}</b></button>`}).join('')).join('')};
-const hostState=()=>({r:st.round,n:st.played.length,prev:st.played.length>1?S[st.played[st.played.length-2]].t:'',wins:st.wins,ans:st.ans});
+const syncQ=()=>{for(const i of Object.keys(st.qs))if(!st.played.includes(+i)){st.sk.push(st.qs[i]);delete st.qs[i]}for(const i of st.played)if(!st.qs[i])st.qs[i]=++st.qn};
+const dropSkipped=sk=>{if(!Array.isArray(sk))return;const x=st.marks.filter(i=>sk.includes(st.mq[i]));if(x.length){st.marks=st.marks.filter(i=>!x.includes(i));x.forEach(i=>delete st.mq[i])}};
+const curQ=()=>{const H=st.host?hostState():st.h;return H?H.q:0};
+const hostState=()=>({q:st.played.length?st.qs[st.played[st.played.length-1]]:0,sk:st.sk.slice(-60),r:st.round,n:st.played.length,prev:st.played.length>1?S[st.played[st.played.length-2]].t:'',wins:st.wins,ans:st.ans});
 const marked=()=>cardOf(st.num).filter(i=>st.marks.includes(i)).length;
 const me=()=>({id:st.id,name:st.name,num:st.num,k:marked(),c:st.claim,r:st.round});
 // Conexión: varios servidores públicos a la vez; los mensajes llevan el estado completo, así que repetirlos no molesta.
-let cl=[];const T=x=>`bingomusical-fr26/${st.room}/${x}`;
+let cl=[];const T=x=>`bingomusical-fr27/${st.room}/${x}`;
 const send=(x,o,retain)=>{const m=JSON.stringify(o);cl.forEach(c=>c.connected&&c.publish(T(x),m,{retain:!!retain}))};
 const pushMe=()=>{if(!st.room||!st.name)return;const m=me();got(m);send('p/'+st.id,m)};
 const pushHost=()=>{if(st.host&&st.room)send('h',hostState(),true)};
@@ -2529,8 +2483,8 @@ const judge=(id,name,num,c)=>{const n=String(c.n);if(st.ans[id]&&st.ans[id].n==n
   const cd=cardOf(num),has=i=>st.played.includes(i),b=c.t=='Bingo',ok=b?cd.every(has):linesOf(cd,has).length>0;
   st.ans[id]={n,ok,t:b?'Bingo':'Línea'};if(ok&&!st.wins.some(w=>w.id==id&&w.t==st.ans[id].t))st.wins.push({id,name,num,t:st.ans[id].t});
   save();pushHost();drawNews();if(id==st.id)gotHost(hostState())};
-const gotHost=h=>{const nn=h.n!=(st.h&&st.h.n);st.h=h;
-  if(h.r&&h.r!=st.round){if(st.round){st.num=newNum();st.marks=[];st.reply='';st.claim=null}st.round=h.r;setTimeout(pushMe,0)}
+const gotHost=h=>{const nn=h.q!=(st.h&&st.h.q);st.h=h;dropSkipped(h.sk);if(nn)setTimeout(pushMe,0);
+  if(h.r&&h.r!=st.round){if(st.round){st.num=newNum();st.marks=[];st.mq={};st.reply='';st.claim=null}st.round=h.r;setTimeout(pushMe,0)}
   const a=h.ans&&h.ans[st.id];if(st.claim&&a&&a.n==st.claim.n){st.reply=a.ok?`¡${a.t} válido! Lo están viendo todos.`.replace('Línea válido','Línea válida'):`${a.t}: todavía no. Marcaste algún tema que no salió.`;st.claim=null;pushMe()}
   else if(nn&&!st.claim)st.reply='';
   save();drawPlayer();drawNews()};
@@ -2543,7 +2497,7 @@ const show=()=>{const R=!!st.room,h=R&&st.host&&st.view=='h';$('join').hidden=R;
   $('host').hidden=!h;$('player').hidden=!R||h;$('tabH').setAttribute('aria-pressed',h);$('tabP').setAttribute('aria-pressed',!h);
   if(st.host&&$('bigCode').textContent!=st.room){$('bigCode').textContent=st.room;$('linkT').textContent=link();const q=qrcode(0,'M');q.addData(link());q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:8,scalable:true})}};
 const all=()=>{save();drawPlayer();drawHost();drawPeople();drawNews();show()};
-const changed=()=>{all();pushHost()};
+const changed=()=>{syncQ();dropSkipped(st.sk);all();pushHost()};
 const clearCheck=()=>{$('check').innerHTML=''};
 const toggle=(a,i)=>a.includes(i)?a.filter(x=>x!=i):[...a,i];
 // Acciones que borran: piden un segundo toque.
@@ -2551,7 +2505,11 @@ const twice=(id,fn)=>{const b=$(id),t=b.textContent;let k;b.onclick=()=>{if(k){c
 
 $('reels').innerHTML=[170,382].map(x=>`<circle cx="${x}" cy="150" r="36" fill="#fffdf6"/><g class="reel"><circle cx="${x}" cy="150" r="24" fill="#1c1023"/>${[0,60,120,180,240,300].map(d=>`<rect x="${x-4}" y="126" width="8" height="12" fill="#fffdf6" transform="rotate(${d} ${x} 150)"/>`).join('')}</g>`).join('');
 $('tabP').onclick=()=>{st.view='p';all()};$('tabH').onclick=()=>{st.view='h';all()};
-$('card').onclick=e=>{const b=e.target.closest('[data-id]');if(b){st.marks=toggle(st.marks,+b.dataset.id);st.reply='';save();drawPlayer();pushMe()}};
+$('card').onclick=e=>{const b=e.target.closest('[data-id]');if(!b||st.claim)return;const i=+b.dataset.id,q=curQ();
+  if(!q)st.reply='Todavía no sonó ningún tema. Esperá al primero.';
+  else if(st.marks.includes(i)&&st.mq[i]!=q)st.reply='Ese casillero ya quedó marcado con un tema anterior.';
+  else{const on=st.marks.includes(i);st.marks=st.marks.filter(x=>st.mq[x]!=q);for(const x of Object.keys(st.mq))if(st.mq[x]==q)delete st.mq[x];if(!on){st.marks.push(i);st.mq[i]=q}st.reply=''}
+  save();drawPlayer();pushMe()};
 for(const[i,t]of[['cLinea','Línea'],['cBingo','Bingo']])$(i).onclick=()=>{st.claim={t,n:rid()};save();drawPlayer();pushMe()};
 const enter=(room,name,host)=>{const id=st.id;st=blank();st.id=id;st.room=room;st.name=name;st.host=host;if(host)st.round=rid();try{history.replaceState(null,'','#'+room)}catch(e){}all();connect();scrollTo(0,0)};
 $('joinF').onsubmit=e=>{e.preventDefault();const c=valid($('code').value),n=$('name').value.trim();if(!c||!n){$('joinE').textContent=!c?'El código tiene 4 números.':'Falta tu nombre.';return}$('joinE').textContent='';enter(String(c),n,false)};
@@ -2568,7 +2526,7 @@ $('undo').onclick=()=>{st.played.pop();clearCheck();changed()};
 $('cpy').onclick=async()=>{const s=S[st.played[st.played.length-1]],t=s.t+' '+s.a;try{await navigator.clipboard.writeText(t);$('cpy').textContent='Copiado. Pegalo en YouTube o Spotify'}catch(e){$('cpy').textContent='Buscá: '+t}};
 $('hide').onclick=()=>{st.hidden=!st.hidden;all()};
 $('songs').onclick=e=>{const b=e.target.closest('[data-id]');if(b){st.played=toggle(st.played,+b.dataset.id);clearCheck();changed()}};
-twice('reset',()=>{st.played=[];st.skip=[];st.wins=[];st.ans={};st.round=rid();st.marks=[];st.num=newNum();st.claim=null;st.reply='';clearCheck();changed();pushMe()});
+twice('reset',()=>{st.played=[];st.skip=[];st.wins=[];st.ans={};st.round=rid();st.marks=[];st.mq={};st.qs={};st.sk=[];st.num=newNum();st.claim=null;st.reply='';clearCheck();changed();pushMe()});
 $('checkF').onsubmit=e=>{e.preventDefault();const n=valid($('chkNum').value);if(!n){$('check').textContent='El número tiene 4 cifras.';return}
   const c=cardOf(n),has=i=>st.played.includes(i),k=c.filter(has).length,L=linesOf(c,has).length;
   $('check').innerHTML=`<p class="big" style="font-size:26px">${k==12?'¡Bingo válido!':L?`${L} ${L==1?'línea válida':'líneas válidas'}`:'Todavía no tiene línea'}</p><p>Cartón ${n}: salieron ${k} de 12.</p><div class="card">${cells(c,has,'div')}</div>`};
